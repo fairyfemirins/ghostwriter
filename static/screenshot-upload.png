@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghostwriter (Prototype)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Ghostwriter</h1>
+        <p class="lead text-center">Generate replies in your own tone.</p>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="file" class="form-label">Upload your past messages (TXT/CSV)</label>
+                            <input class="form-control" type="file" id="file" accept=".txt,.csv" disabled>
+                            <div class="form-text">Disabled in prototype. In a real app, this would train your tone.</div>
+                        </div>
+                        <button id="upload-btn" class="btn btn-primary w-100">Upload & Train</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="generate-section" class="row justify-content-center mt-4" style="display: none;">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="reply-box p-3 mb-3">
+                            [Generated reply will appear here.]
+                        </div>
+                        <form id="generate-form">
+                            <div class="mb-3">
+                                <label for="prompt" class="form-label">What do you want to say?</label>
+                                <textarea class="form-control" id="prompt" name="prompt" rows="3" placeholder="e.g., I need to say no to this meeting."></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="tone" class="form-label">Tone</label>
+                                <select class="form-select" id="tone" name="tone">
+                                    <option value="casual">Casual</option>
+                                    <option value="polite">Polite</option>
+                                    <option value="assertive">Assertive</option>
+                                    <option value="apologetic">Apologetic</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Generate</button>
+                        </form>
+                        <button id="start-over" class="btn btn-outline-secondary w-100 mt-2">Start Over</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('upload-btn').addEventListener('click', function() {
+            document.getElementById('generate-section').style.display = 'block';
+            this.closest('.row').style.display = 'none';
+        });
+        
+        document.getElementById('start-over').addEventListener('click', function() {
+            document.getElementById('generate-section').style.display = 'none';
+            document.querySelector('.row:first-of-type').style.display = 'block';
+        });
+        
+        document.getElementById('generate-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const prompt = document.getElementById('prompt').value;
+            const tone = document.getElementById('tone').value;
+            
+            // Simulate generation
+            const replies = {
+                casual: `Hey! No worries, I can't make it. Let's catch up another time!`,
+                polite: `Thank you for the invitation. Unfortunately, I won't be able to attend. I hope it goes well!`,
+                assertive: `I won't be able to make it. Let me know if you need anything else.`,
+                apologetic: `I'm so sorry, but I won't be able to attend. I feel terrible about it!`
+            };
+            
+            document.querySelector('.reply-box').textContent = replies[tone] || "[Generated reply]";
+        });
+    </script>
+</body>
+</html>

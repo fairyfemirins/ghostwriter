@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghostwriter - Result</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">Your Reply</h1>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <div class="reply-box p-3 mb-3">
+                            {{ reply }}
+                        </div>
+                        <form action="/generate" method="post">
+                            <div class="mb-3">
+                                <label for="prompt" class="form-label">What do you want to say?</label>
+                                <textarea class="form-control" id="prompt" name="prompt" rows="3" required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label for="tone" class="form-label">Tone</label>
+                                <select class="form-select" id="tone" name="tone">
+                                    <option value="casual">Casual</option>
+                                    <option value="polite">Polite</option>
+                                    <option value="assertive">Assertive</option>
+                                    <option value="apologetic">Apologetic</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Regenerate</button>
+                        </form>
+                        <a href="/" class="btn btn-outline-secondary w-100 mt-2">Start Over</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
